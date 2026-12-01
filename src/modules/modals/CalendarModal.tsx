@@ -338,12 +338,14 @@ export const CalendarModal: React.FC = () => {
     }, [chapters, episodes]);
 
     // see comment above for why this is commented out
+    /* eslint-disable unicorn/no-manually-wrapped-comments */
     /* const furthestDate =
         nextChapterDate ?
             currentDate > nextChapterDate ?
                 currentDate
             :   nextChapterDate
         :   currentDate; */
+    /* eslint-enable unicorn/no-manually-wrapped-comments */
     const furthestDate = currentDate;
 
     const months = useMemo(

@@ -1,11 +1,11 @@
 import functional from 'eslint-plugin-functional';
-import importPlugin from 'eslint-plugin-import-x';
+import importX, { createNodeResolver } from 'eslint-plugin-import-x';
 import reactDom from 'eslint-plugin-react-dom';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import reactX from 'eslint-plugin-react-x';
 import unicorn from 'eslint-plugin-unicorn';
-import { defineConfig, globalIgnores } from 'eslint/config';
+import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -13,20 +13,21 @@ import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 
 export default defineConfig([
-    globalIgnores(['build', 'eslint.config.mts', 'vite.config.ts']),
+    { ignores: ['dist', 'build'] },
 
     js.configs.all,
-    tseslint.configs.strictTypeChecked,
-    tseslint.configs.stylisticTypeChecked,
+    ...tseslint.configs.strictTypeChecked,
+    ...tseslint.configs.stylisticTypeChecked,
     reactDom.configs.strict,
     reactHooks.configs.flat['recommended-latest'],
     reactRefresh.configs.vite,
     reactX.configs['strict-type-checked'],
-    unicorn.configs['all'],
-    importPlugin.configs['flat/recommended'],
+    unicorn.configs.all,
+    // eslint-disable-next-line import-x/no-named-as-default-member
+    importX.configs['flat/recommended'],
 
     {
-        files: ['**/*.{ts,tsx}'],
+        files: ['**/*.{ts,tsx,mts}'],
         plugins: {
             functional,
             stylistic,
@@ -35,6 +36,7 @@ export default defineConfig([
             globals: globals.browser,
             parserOptions: {
                 project: true,
+                tsconfigRootDir: import.meta.dirname,
             },
         },
         linterOptions: {
@@ -42,10 +44,30 @@ export default defineConfig([
         },
         settings: {
             'import-x/internal-regex': '^@',
+            // vite 8 peer dependency bug workaround, try to remove on the next
+            // version bump
+            'import-x/resolver-next': [
+                createNodeResolver({
+                    extensions: [
+                        '.mjs',
+                        '.cjs',
+                        '.js',
+                        '.jsx',
+                        '.json',
+                        '.node',
+                        '.ts',
+                        '.tsx',
+                    ],
+                }),
+            ],
         },
         rules: {
             'no-undef': 'off', // enforced by typescript
-            'sort-imports': 'off', // import-x/internal-regex does this better
+            // `import-x/order` sorts declarations; this sorts the names in them
+            'sort-imports': [
+                'error',
+                { ignoreCase: true, ignoreDeclarationSort: true },
+            ],
             'one-var': ['error', 'never'], // invert it: disallow one-var style
             'max-lines-per-function': [
                 'error',
@@ -141,7 +163,11 @@ export default defineConfig([
                 { allowOptionalChaining: true },
             ],
             '@typescript-eslint/consistent-type-exports': 'off',
-            '@typescript-eslint/consistent-type-imports': 'off',
+            // no `import type` or inline `type`
+            '@typescript-eslint/consistent-type-imports': [
+                'error',
+                { prefer: 'no-type-imports', disallowTypeAnnotations: false },
+            ],
             '@typescript-eslint/method-signature-style': 'error',
             '@typescript-eslint/no-import-type-side-effects': 'off',
             '@typescript-eslint/no-unnecessary-qualifier': 'error',
@@ -201,6 +227,7 @@ export default defineConfig([
             'unicorn/consistent-arrow-return-style': 'off', // ugly
             'unicorn/no-barrel-files': 'off', // what is the point
             'unicorn/single-line-block-comment-style': 'off', // unnecessary
+            'unicorn/comment-content': 'off', // annoying at times
 
             'functional/type-declaration-immutability': [
                 'error',
@@ -243,10 +270,11 @@ export default defineConfig([
                 'error',
                 {
                     groups: [
-                        ['builtin', 'external', 'internal'],
+                        ['builtin', 'external'],
+                        ['internal'],
                         ['parent', 'sibling', 'index'],
                     ],
-                    'newlines-between': 'ignore',
+                    'newlines-between': 'always',
                     alphabetize: { order: 'ignore' },
                 },
             ],
@@ -259,6 +287,8 @@ export default defineConfig([
             'import-x/no-empty-named-blocks': 'error',
             'import-x/no-unresolved': 'off',
             'import-x/no-named-as-default': 'off',
+            // typescript already validates named imports
+            'import-x/named': 'off',
 
             'react-dom/no-missing-button-type': 'error',
             'react-dom/no-missing-iframe-sandbox': 'error',
@@ -285,6 +315,21 @@ export default defineConfig([
             'stylistic/jsx-self-closing-comp': 'error',
             'stylistic/jsx-pascal-case': 'error',
             'stylistic/jsx-curly-brace-presence': 'error',
+        },
+    },
+
+    {
+        files: ['eslint.config.mts', 'vite.config.ts'],
+        languageOptions: {
+            globals: globals.node,
+            parserOptions: {
+                project: './tsconfig.node.json',
+                tsconfigRootDir: import.meta.dirname,
+            },
+        },
+        rules: {
+            // build configs run in Node
+            'import-x/no-nodejs-modules': 'off',
         },
     },
 ]);

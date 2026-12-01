@@ -24,7 +24,7 @@ const ModalContainer = styled.div<ModalContainerProps>`
     z-index: 100;
     left: 50%;
     top: 40%;
-    background: ${({ $bgColor }) => $bgColor ?? 'black'};
+    background: ${({ $bgColor = 'black' }) => $bgColor};
     overflow-x: hidden;
     overflow-y: auto;
     transform: translate(-50%, -40%);

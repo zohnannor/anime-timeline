@@ -9,13 +9,13 @@ import { ResolvedSectionItem } from '@timelines/resolved';
 import { TimelineSection as TimelineSectionType } from '@timelines/types';
 
 type ContainerProps = Readonly<{
-    $dir?: 'row' | 'column';
+    $direction?: 'row' | 'column';
     $height: number;
 }>;
 
 const TimelineContainer = styled.div<ContainerProps>`
     display: flex;
-    flex-direction: ${({ $dir }) => $dir ?? 'row'};
+    flex-direction: ${({ $direction = 'row' }) => $direction};
     position: relative;
     height: ${({ $height }) => scale($height)};
 `;

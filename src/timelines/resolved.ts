@@ -153,17 +153,16 @@ const DEFAULT_VOLUME_PAGES = 180;
 const maybeCallback = <T>(
     fn: Callback<T> | T,
     n: number,
-    isExtra?: boolean,
-): T =>
-    typeof fn === 'function' ? (fn as Callback<T>)(n, isExtra ?? false) : fn;
+    isExtra = false,
+): T => (typeof fn === 'function' ? (fn as Callback<T>)(n, isExtra) : fn);
 const maybeEntityCallback = <T>(
     fn: EntityCallback<T> | T,
     n: number,
     title: string,
-    isExtra?: boolean,
+    isExtra = false,
 ): T =>
     typeof fn === 'function' ?
-        (fn as EntityCallback<T>)(n, title, isExtra ?? false)
+        (fn as EntityCallback<T>)(n, title, isExtra)
     :   fn;
 
 const resolveTimelineData = (
@@ -471,19 +470,20 @@ const resolveTimelineSectionLayout = (
         subTimeline: _,
     }: TimelineSectionItem<T>): ResolvedSectionItem<T> => {
         templates[type] = {
-            titleProcessor: (title, n, extra) =>
+            titleProcessor: (title, n, isExtra = false) =>
                 (titleProcessor ?? ((title: string) => title))(
                     title,
                     n,
-                    extra ?? false,
+                    isExtra,
                 ),
-            numberProcessor: (n, title, extra) =>
+            numberProcessor: (n, title, isExtra = false) =>
                 (numberProcessor ?? (number => number.toString()))(
                     n,
                     title,
-                    extra ?? false,
+                    isExtra,
                 ),
-            wikiLink: (title, n, extra) => wikiLink(title, n, extra ?? false),
+            wikiLink: (title, n, isExtra = false) =>
+                wikiLink(title, n, isExtra),
         };
 
         return {

@@ -9,17 +9,17 @@ import { Link, Modal } from '@shared/ui';
 import { ResolvedTimelineData } from '@timelines/resolved';
 
 type BoxProps = Readonly<{
-    $dir?: 'row' | 'column';
+    $direction?: 'row' | 'column';
     $wrap?: boolean;
     $align?: CSS.Property.JustifyContent;
 }>;
 
 const Box = styled.div<BoxProps>`
     display: flex;
-    flex-direction: ${({ $dir }) => $dir ?? 'row'};
+    flex-direction: ${({ $direction = 'row' }) => $direction};
     flex-wrap: ${({ $wrap = false }) => ($wrap ? 'wrap' : 'nowrap')};
     gap: 1ch;
-    align-items: ${({ $align }) => $align ?? 'center'};
+    align-items: ${({ $align = 'center' }) => $align};
     justify-content: center;
     width: 90vw;
     max-width: 90vw;
@@ -104,7 +104,7 @@ const infoModalContent = ({
     wikiBase,
     socialLinks,
 }: ResolvedTimelineData) => (
-    <Box $dir='column'>
+    <Box $direction='column'>
         <Box $align='flex-start'>
             <Box $wrap>
                 Made with ❤️ by
@@ -126,7 +126,7 @@ const infoModalContent = ({
             suggest leaving the page if you are interested in the story.
         </SpoilerWarning>
 
-        <Box $dir='column'>
+        <Box $direction='column'>
             <h2>Site info and features:</h2>
             <ListContainer>
                 <li>
@@ -202,7 +202,7 @@ const infoModalContent = ({
         </Box>
 
         {socialLinks.length > 0 && (
-            <Box $dir='column'>
+            <Box $direction='column'>
                 <h3>Official Links:</h3>
                 {socialLinks.map(({ name, url }) => (
                     <Link key={name} href={url}>

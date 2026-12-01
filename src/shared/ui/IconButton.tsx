@@ -20,8 +20,9 @@ const IconWrapper = styled.div<IconWrapperProps>`
     & div {
         width: 3.2rem;
         height: auto;
-        filter: ${({ $filter }) =>
-            $filter ?? `drop-shadow(0 0 0.32rem rgba(0, 0, 0, 0.5))`};
+        filter: ${({
+            $filter = 'drop-shadow(0 0 0.32rem rgba(0, 0, 0, 0.5))',
+        }) => $filter};
         pointer-events: none;
     }
 

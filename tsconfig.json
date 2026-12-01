@@ -57,7 +57,8 @@
         "strictPropertyInitialization": true,
         "target": "esnext",
         "types": [
-            "node",
+            "vite/client",
+            "node"
         ],
         "useUnknownInCatchVariables": true
     },

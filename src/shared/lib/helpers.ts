@@ -30,14 +30,13 @@ export const tokyoDate = (dateString: string): Temporal.PlainDate => {
     const date = new Date(
         `${dateString.replaceAll(/st|nd|rd|th/gu, '')} GMT+9`, // Tokyo timezone
     );
-    if (!isValidDate(date)) {
-        return throwError(`Invalid date: ${dateString}`);
-    }
-    return new Temporal.PlainDate(
-        date.getUTCFullYear(),
-        date.getUTCMonth() + 1,
-        date.getUTCDate(),
-    );
+    return !isValidDate(date) ?
+            throwError(`Invalid date: ${dateString}`)
+        :   new Temporal.PlainDate(
+                date.getUTCFullYear(),
+                date.getUTCMonth() + 1,
+                date.getUTCDate(),
+            );
 };
 
 export type Chunk<T> = NonEmptyArray<T>;

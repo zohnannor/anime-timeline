@@ -27,8 +27,8 @@ const Thumbnail = styled.div.attrs<ThumbnailProps & Offset>(
     background-size: cover;
     background-position: center;
     filter: blur(${scale(20)});
-    background-position: ${({ $offsetX, $offsetY }) =>
-        `${scale($offsetX ?? 0)} ${scale($offsetY ?? 0)}`};
+    background-position: ${({ $offsetX = 0, $offsetY = 0 }) =>
+        `${scale($offsetX)} ${scale($offsetY)}`};
 `;
 
 type ImageProps = Readonly<{
