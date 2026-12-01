@@ -1520,7 +1520,8 @@ export const OPM_TIMELINE: Timeline = {
                 ],
             },
             {
-                cover: undefined,
+                title: 2,
+                cover: volumeCover,
                 chapters: [
                     {
                         title: () => 'Scheme',
@@ -1833,6 +1834,48 @@ export const OPM_TIMELINE: Timeline = {
                         title: () => 'Traces',
                         date: 'August 13, 2026',
                         pages: 24,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'Young Ones',
+                        date: 'August 27, 2026',
+                        pages: 17,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'Developments',
+                        date: 'September 10, 2026',
+                        pages: 17,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'Quite Something',
+                        date: 'September 24, 2026',
+                        pages: 15,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => "It'll Work Out",
+                        date: 'October 8, 2026',
+                        pages: 12,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'Wild Emperor',
+                        date: 'October 22, 2026',
+                        pages: 12,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'Shadow vs. Darkness',
+                        date: 'November 5, 2026',
+                        pages: 15,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'Darkness vs. Shadow',
+                        date: 'November 19, 2026',
+                        pages: 16,
                         cover: undefined,
                     },
                 ],
