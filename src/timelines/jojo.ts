@@ -6954,7 +6954,7 @@ export const JOJO_TIMELINE: Timeline = {
                 ],
             },
             {
-                title: () => 'System Reversal / Total Destruction',
+                title: () => 'System Reversal - Total Shutdown',
                 cover: volumeCover,
                 chapters: [
                     {
@@ -6976,7 +6976,7 @@ export const JOJO_TIMELINE: Timeline = {
                         cover: undefined,
                     },
                     {
-                        title: () => 'System Reversal /Total Destruction',
+                        title: () => 'System Reversal - Total Shutdown',
                         date: '19 January 2026',
                         pages: 45,
                         cover: undefined,
@@ -6984,7 +6984,8 @@ export const JOJO_TIMELINE: Timeline = {
                 ],
             },
             {
-                cover: undefined,
+                title: () => '9 Months Later',
+                cover: volumeCover,
                 chapters: [
                     {
                         title: () => 'Usagi, Fraud, and Suspicion, Part 1',
@@ -7027,6 +7028,26 @@ export const JOJO_TIMELINE: Timeline = {
                             'Underwater to the Island of Hawaii, Part 1',
                         date: 'August 19, 2026',
                         pages: 33,
+                        cover: undefined,
+                    },
+                    {
+                        title: () =>
+                            'Underwater to the Island of Hawaii, Part 2',
+                        date: 'September 17, 2026',
+                        pages: 45,
+                        cover: undefined,
+                    },
+                    {
+                        title: () =>
+                            'Underwater to the Island of Hawaii, Part 3',
+                        date: 'October 19, 2026',
+                        pages: 25,
+                        cover: undefined,
+                    },
+                    {
+                        title: () => 'The Terrifying Dragnet, Part 1',
+                        date: 'November 19, 2026',
+                        pages: 45,
                         cover: undefined,
                     },
                 ],
